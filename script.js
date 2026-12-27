@@ -360,3 +360,16 @@ for (const link of document.querySelectorAll('[data-video]')) {
     box.scrollIntoView({ block: 'nearest' });
   });
 }
+
+// Theme switch: the choice is remembered for the next visit.
+{
+  const button = document.getElementById('theme');
+  const isLight = () => document.documentElement.dataset.theme === 'light';
+  const show = () => button.setAttribute('aria-pressed', isLight());
+  button.addEventListener('click', () => {
+    setTheme(isLight() ? 'dark' : 'light');
+    try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch {}
+    show();
+  });
+  show();
+}

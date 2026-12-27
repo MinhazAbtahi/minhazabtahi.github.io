@@ -6,9 +6,16 @@
 <title>Minhaz Abtahi - Game Developer &amp; Software Engineer</title>
 <meta name="description" content="Minhaz Abtahi builds games, simulators and the real-time servers behind them. Unity, C#, C/C++, Go and TypeScript. Based in Dhaka.">
 <meta name="author" content="Minhaz Abtahi">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161413" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#161413">
+<script>
+  // Dark unless the visitor chose light. Runs before paint, so nothing flashes.
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#ffffff' : '#161413';
+  }
+  try { if (localStorage.getItem('theme') === 'light') setTheme('light'); } catch {}
+</script>
 <link rel="canonical" href="https://minhazabtahi.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://minhazabtahi.github.io/">
@@ -51,6 +58,9 @@
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="theme" id="theme" type="button" aria-label="Light theme" aria-pressed="false" title="Switch light or dark">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+  </button>
 </header>
 
 <main id="top">

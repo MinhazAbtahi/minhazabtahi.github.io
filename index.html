@@ -62,13 +62,28 @@
   <section class="sim" aria-label="Interactive drone simulation">
     <canvas id="sim" role="img" aria-label="A small drone holding its position, steered by a flight controller running in this page"></canvas>
     <div class="sim-bar wrap">
-      <p>This drone is really flying. A cascaded controller tilts it towards your pointer, 500 physics steps a second.</p>
-      <dl>
-        <div><dt>Tilt</dt><dd id="tilt">0°</dd></div>
-        <div><dt>Left motor</dt><dd id="ml">50%</dd></div>
-        <div><dt>Right motor</dt><dd id="mr">50%</dd></div>
-      </dl>
-      <button id="gust" type="button">Hit it with wind</button>
+      <div>
+        <p>This drone is really flying. Its controller tilts it towards your pointer, 500 physics steps a second. Leave it alone and it flies the gates itself.</p>
+        <dl>
+          <div><dt>Tilt</dt><dd id="tilt">0°</dd></div>
+          <div><dt>Left motor</dt><dd id="ml">35%</dd></div>
+          <div><dt>Right motor</dt><dd id="mr">35%</dd></div>
+          <div><dt>Gates</dt><dd id="gates">0</dd></div>
+        </dl>
+      </div>
+      <div id="controls">
+        <canvas id="trace" role="img" aria-label="Graph of the tilt the controller asks for against the tilt the drone reaches"></canvas>
+        <p class="key">Tilt: asked for (dashed) and flown (solid)</p>
+        <label>P <input id="p" type="range" min="40" max="260" step="5" value="140"> <output id="p-out" for="p">140</output></label>
+        <label>D <input id="d" type="range" min="0" max="30" step="1" value="18"> <output id="d-out" for="d">18</output></label>
+      </div>
+      <div id="buttons">
+        <button id="gust" type="button">Hit it with wind</button>
+        <button id="flip" type="button">Do a flip</button>
+        <button id="load" type="button" aria-pressed="false">Hang a load</button>
+        <button id="retune" type="button">Reset P and D</button>
+        <p>Drop D towards zero and it starts to wobble, then loses it.</p>
+      </div>
     </div>
   </section>
 

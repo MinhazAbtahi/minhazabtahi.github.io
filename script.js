@@ -235,6 +235,7 @@
 
   // Wanted tilt (dashed) against flown tilt (solid), about four seconds of it.
   function plot() {
+    if ($('controls').hidden) return;
     const w = trace.clientWidth, h = trace.clientHeight, n = 240;
     tctx.clearRect(0, 0, w, h);
     tctx.strokeStyle = tctx.fillStyle = INK;
@@ -277,9 +278,15 @@
     frame = requestAnimationFrame(loop);
   }
 
+  function expand(open) {
+    $('controls').hidden = !open;
+    $('more').setAttribute('aria-expanded', open);
+  }
+
   function run() {
     cancelAnimationFrame(frame);
-    $('controls').hidden = $('buttons').hidden = still.matches;
+    $('buttons').hidden = still.matches;
+    if (still.matches) expand(false);
     if (still.matches) { readout(); draw(); return; }
     if (visible) { last = performance.now(); frame = requestAnimationFrame(loop); }
   }
@@ -325,6 +332,7 @@
   for (const id of ['p', 'd']) $(id).addEventListener('input', () => setTune(+$('p').value, +$('d').value));
 
   $('gust').addEventListener('click', () => { wind = (q.x > 0 ? -1 : 1) * 28 * clamp(half() / 9, 0.5, 1); });
+  $('more').addEventListener('click', () => expand($('controls').hidden));
   $('flip').addEventListener('click', () => {
     if (!flip && !down) flip = { t: 0, turned: 0, dir: q.vx > 0 ? -1 : 1 };
   });

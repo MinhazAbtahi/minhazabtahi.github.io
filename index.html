@@ -62,27 +62,32 @@
   <section class="sim" aria-label="Interactive drone simulation">
     <canvas id="sim" role="img" aria-label="A small drone holding its position, steered by a flight controller running in this page"></canvas>
     <div class="sim-bar wrap">
-      <div>
-        <p>This drone is really flying. Its controller tilts it towards your pointer, 500 physics steps a second. Leave it alone and it flies the gates itself.</p>
-        <dl>
-          <div><dt>Tilt</dt><dd id="tilt">0°</dd></div>
-          <div><dt>Left motor</dt><dd id="ml">35%</dd></div>
-          <div><dt>Right motor</dt><dd id="mr">35%</dd></div>
-          <div><dt>Gates</dt><dd id="gates">0</dd></div>
-        </dl>
+      <p>This drone is really flying. Its controller tilts it towards your pointer, 500 physics steps a second. Leave it alone and it flies the gates itself.</p>
+      <dl>
+        <div><dt>Tilt</dt><dd id="tilt">0°</dd></div>
+        <div><dt>Left motor</dt><dd id="ml">35%</dd></div>
+        <div><dt>Right motor</dt><dd id="mr">35%</dd></div>
+        <div><dt>Gates</dt><dd id="gates">0</dd></div>
+      </dl>
+      <div class="buttons" id="buttons">
+        <button id="gust" type="button">Hit it with wind</button>
+        <button id="more" type="button" aria-expanded="false" aria-controls="controls">Controls</button>
       </div>
-      <div id="controls">
+    </div>
+    <div class="sim-panel wrap" id="controls" hidden>
+      <div>
         <canvas id="trace" role="img" aria-label="Graph of the tilt the controller asks for against the tilt the drone reaches"></canvas>
         <p class="key">Tilt: asked for (dashed) and flown (solid)</p>
-        <label>P <input id="p" type="range" min="40" max="260" step="5" value="140"> <output id="p-out" for="p">140</output></label>
-        <label>D <input id="d" type="range" min="0" max="30" step="1" value="18"> <output id="d-out" for="d">18</output></label>
       </div>
-      <div id="buttons">
-        <button id="gust" type="button">Hit it with wind</button>
+      <div>
+        <label>P <input id="p" type="range" aria-label="P gain" min="40" max="260" step="5" value="140"> <output id="p-out" for="p">140</output></label>
+        <label>D <input id="d" type="range" aria-label="D gain" min="0" max="30" step="1" value="18"> <output id="d-out" for="d">18</output></label>
+        <p class="key">Drop D towards zero and it wobbles, then loses it.</p>
+      </div>
+      <div class="buttons">
         <button id="flip" type="button">Do a flip</button>
         <button id="load" type="button" aria-pressed="false">Hang a load</button>
         <button id="retune" type="button">Reset P and D</button>
-        <p>Drop D towards zero and it starts to wobble, then loses it.</p>
       </div>
     </div>
   </section>
@@ -132,6 +137,30 @@
     </article>
 
     <article class="feature">
+      <img decoding="async" src="assets/geometry-arena-ouroboros.webp" srcset="assets/geometry-arena-ouroboros-720.webp 720w, assets/geometry-arena-ouroboros.webp 1280w" sizes="(max-width: 920px) 90vw, 640px" width="1280" height="720" loading="lazy" alt="Geometry Arena: an Overdrive blast bending the arena grid during the Ouroboros boss fight">
+      <div>
+        <h3>Geometry Arena</h3>
+        <p>A top-down bullet-hell shooter for Windows, written in C99 on <a href="https://github.com/MinhazAbtahi/corex">CoreX</a> and <a href="https://github.com/MinhazAbtahi/corex-runtime">CoreX Runtime</a>, my own C libraries, with <a href="https://www.raylib.com/">raylib</a> underneath. Twelve enemy types, a boss every fifth wave, five ships, mods that stack, and points for letting bullets graze past you.</p>
+        <p>The arena grid bends around every blast. The game code never touches raylib directly, so the same source also builds to WebAssembly.</p>
+        <p class="tech">C99, CoreX, CoreX Runtime, raylib, WebAssembly</p>
+      </div>
+    </article>
+    <div class="drones shots">
+      <figure>
+        <img decoding="async" src="assets/geometry-arena-hexarch.webp" width="960" height="540" loading="lazy" alt="Geometry Arena boss Hexarch, a red hexagon sending spiral arms of orange bullets at the blue ship">
+        <figcaption><b>Hexarch</b> The first boss, with rotating arms of bullets</figcaption>
+      </figure>
+      <figure>
+        <img decoding="async" src="assets/geometry-arena-prism.webp" width="960" height="540" loading="lazy" alt="Geometry Arena boss Prism, a glowing blue triangle, while an enemy bursts into a ring of bullets">
+        <figcaption><b>Prism</b> Charges across the arena and sheds shards</figcaption>
+      </figure>
+      <figure>
+        <img decoding="async" src="assets/geometry-arena-wave13.webp" width="960" height="540" loading="lazy" alt="Geometry Arena in wave 13, with a shielded ship and satellites firing through mixed enemies">
+        <figcaption><b>Wave 13</b> Shield, satellites and homing missiles at once</figcaption>
+      </figure>
+    </div>
+
+    <article class="feature">
       <div class="stack">
         <a class="media" href="https://windmaps.vercel.app/"><img decoding="async" src="assets/windmap.webp" srcset="assets/windmap-720.webp 720w, assets/windmap.webp 992w" sizes="(max-width: 920px) 90vw, 640px" width="992" height="558" loading="lazy" alt="WindMap on its satellite map: the jet stream from sample data as coloured trails across Europe and Asia"></a>
         <a class="media" href="https://windmaps.vercel.app/"><img decoding="async" src="assets/windmap-dark.webp" srcset="assets/windmap-dark-720.webp 720w, assets/windmap-dark.webp 992w" sizes="(max-width: 920px) 90vw, 640px" width="992" height="558" loading="lazy" alt="The same jet stream on WindMap&#39;s dark map with country names"></a>
@@ -154,30 +183,6 @@
         <p class="links"><a href="https://mapworld.space-z.ai/#lat=23.83000&amp;lng=90.42200&amp;name=Khilkhet&amp;r=800&amp;style=lowpoly&amp;seed=12345&amp;d=0.7&amp;t=9.25&amp;v=2600">Open MapWorld</a></p>
       </div>
     </article>
-
-    <article class="feature">
-      <img decoding="async" src="assets/geometry-arena.webp" srcset="assets/geometry-arena-720.webp 720w, assets/geometry-arena.webp 1152w" sizes="(max-width: 920px) 90vw, 640px" width="1152" height="648" loading="lazy" alt="Geometry Arena in wave 7: the blue ship dodging fire from a fortress and a crowd of neon enemies">
-      <div>
-        <h3>Geometry Arena</h3>
-        <p>A top-down bullet-hell shooter for Windows, written in C99 on <a href="https://github.com/MinhazAbtahi/corex">CoreX</a> and <a href="https://github.com/MinhazAbtahi/corex-runtime">CoreX Runtime</a>, my own C libraries, with <a href="https://www.raylib.com/">raylib</a> underneath. Twelve enemy types, chained combos, weapon upgrades, and points for letting bullets graze past you.</p>
-        <p>The game code never touches raylib directly. It runs on a fixed 60 Hz step with a seeded random generator, and the sound effects are synthesised at startup.</p>
-        <p class="tech">C99, CoreX, CoreX Runtime, raylib</p>
-      </div>
-    </article>
-    <div class="drones shots">
-      <figure>
-        <img decoding="async" src="assets/geometry-arena-wave.webp" width="960" height="540" loading="lazy" alt="Geometry Arena gameplay in wave 5, with the blue ship firing at purple, pink and orange enemies">
-        <figcaption><b>Wave 5</b> Mixed enemies closing in</figcaption>
-      </figure>
-      <figure>
-        <img decoding="async" src="assets/geometry-arena-overdrive.webp" width="960" height="540" loading="lazy" alt="Geometry Arena gameplay with the Overdrive shockwave spreading from the ship">
-        <figcaption><b>Overdrive</b> Kills, near misses and hits charge it</figcaption>
-      </figure>
-      <figure>
-        <img decoding="async" src="assets/geometry-arena-fortress.webp" width="960" height="540" loading="lazy" alt="Geometry Arena gameplay in wave 7 with a fortress on the right">
-        <figcaption><b>Fortress</b> Stays put and fills the screen with bullets</figcaption>
-      </figure>
-    </div>
 
     <div class="cols cards">
       <article>

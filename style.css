@@ -33,6 +33,7 @@ img { display: block; width: 100%; height: auto; }
 ul { list-style: none; padding: 0; }
 a { color: inherit; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover { text-decoration-thickness: 4px; }
+article h3 a:not(:hover), .rows h3 a:not(:hover) { text-decoration: none; }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
 
 .skip { position: absolute; left: -999px; }

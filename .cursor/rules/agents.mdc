@@ -1,0 +1,7 @@
+---
+description: Shared multi-agent project rules
+alwaysApply: true
+---
+Follow the rules in @AGENTS.md. Cursor's role here: interactive in-editor edits and tab
+completion. For multi-file features, write a task in `.agents/tasks/` and run it with
+`agent run <task>` instead of using Cursor's agent.
